@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thanawiya Lab — Physics &amp; Chemistry Exam Practice | Amer Karim</title>
+<meta name="description" content="Thanawiya Lab is a free exam practice site for Egyptian Thanaweya Amma students: physics and chemistry multiple-choice questions with full worked solutions, scoring and review. Built by Amer Karim with HTML, CSS and JavaScript.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark">TL</span>
+      <span class="brand-text">
+        <strong>Thanawiya Lab</strong>
+        <span>Physics &amp; Chemistry practice</span>
+      </span>
+    </a>
+    <span class="brand-name">Amer Karim</span>
+    <nav class="topnav">
+      <a href="#start">Start</a>
+      <a href="#how">How it works</a>
+      <a href="#topics">Topics</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">Thanaweya Amma · science track</p>
+      <h1>Practise the exam the way it is marked.</h1>
+      <p class="lede">
+        Multiple-choice questions in physics and chemistry, written to the Egyptian
+        secondary-school syllabus. Every question has a worked solution that shows the
+        formula, the substitution and the final step, so a wrong answer tells you what to fix.
+      </p>
+      <p class="lede-ar" lang="ar" dir="rtl">
+        بنك أسئلة في الفيزياء والكيمياء للثانوية العامة، وكل سؤال معاه حل مفصّل خطوة بخطوة،
+        وتقدر تمتحن نفسك وتشوف درجتك وتراجع غلطاتك.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#start">Start practising</a>
+        <a class="btn btn-ghost" href="#topics">See the topics</a>
+      </div>
+      <dl class="hero-stats">
+        <div><dt id="statQuestions">40</dt><dd>questions</dd></div>
+        <div><dt>2</dt><dd>subjects</dd></div>
+        <div><dt id="statTopics">12</dt><dd>topics</dd></div>
+        <div><dt>100%</dt><dd>worked solutions</dd></div>
+      </dl>
+    </div>
+    <aside class="hero-card" aria-hidden="true">
+      <div class="hero-card-head">
+        <span class="pill pill-physics">Physics</span>
+        <span class="pill pill-chem">Chemistry</span>
+      </div>
+      <div class="sample-q">
+        <p class="sample-text">A car starts from rest and accelerates at 2&nbsp;m/s² for 5&nbsp;s. How far does it travel?</p>
+        <ul class="sample-options">
+          <li>10 m</li>
+          <li>20 m</li>
+          <li class="is-correct">25 m</li>
+          <li>50 m</li>
+        </ul>
+        <div class="sample-solution">
+          <span class="sample-solution-label">Solution</span>
+          <p>s = ut + ½at² = 0 + ½ × 2 × 5² = <strong>25 m</strong></p>
+        </div>
+      </div>
+    </aside>
+  </section>
+
+  <section class="how" id="how">
+    <h2>How it works</h2>
+    <div class="how-grid">
+      <article>
+        <span class="step">1</span>
+        <h3>Pick your ground</h3>
+        <p>Choose physics, chemistry or both, then narrow it to one topic if you are revising a single chapter.</p>
+      </article>
+      <article>
+        <span class="step">2</span>
+        <h3>Answer under pressure</h3>
+        <p>Practice mode marks each question as you go. Exam mode keeps the score hidden and runs a clock.</p>
+      </article>
+      <article>
+        <span class="step">3</span>
+        <h3>Review the working</h3>
+        <p>At the end you get a score, a breakdown by topic and every question with its full solution.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="start" id="start">
+    <div class="panel" id="setupPanel">
+      <h2>Set up a session</h2>
+      <div class="field">
+        <span class="field-label">Subject</span>
+        <div class="choice-row" id="subjectChoice" role="group" aria-label="Subject">
+          <button class="choice is-on" data-subject="all">Both</button>
+          <button class="choice" data-subject="physics">Physics</button>
+          <button class="choice" data-subject="chemistry">Chemistry</button>
+        </div>
+      </div>
+      <div class="field">
+        <span class="field-label">Topic</span>
+        <div class="select-wrap">
+          <select id="topicSelect" aria-label="Topic">
+            <option value="all">All topics</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <span class="field-label">Mode</span>
+        <div class="choice-row" id="modeChoice" role="group" aria-label="Mode">
+          <button class="choice is-on" data-mode="practice">Practice · marked as you go</button>
+          <button class="choice" data-mode="exam">Exam · marked at the end</button>
+        </div>
+      </div>
+      <div class="field">
+        <span class="field-label">Questions</span>
+        <div class="choice-row" id="lengthChoice" role="group" aria-label="Number of questions">
+          <button class="choice" data-length="10">10</button>
+          <button class="choice is-on" data-length="20">20</button>
+          <button class="choice" data-length="all">All</button>
+        </div>
+      </div>
+      <p class="pool-note" id="poolNote">Loading question bank…</p>
+      <button class="btn btn-primary btn-wide" id="startBtn">Start session</button>
+      <p class="best" id="bestLine"></p>
+    </div>
+  </section>
+
+  <section class="quiz" id="quizSection" hidden>
+    <div class="quiz-head">
+      <div class="quiz-meta">
+        <span class="pill" id="qSubject">Physics</span>
+        <span class="pill pill-quiet" id="qTopic">Kinematics</span>
+        <span class="pill pill-quiet" id="qLevel">Level 1</span>
+      </div>
+      <div class="quiz-status">
+        <span id="qCounter">Question 1 of 20</span>
+        <span id="qTimer" class="timer" hidden>60:00</span>
+      </div>
+    </div>
+    <div class="progress"><span id="progressBar"></span></div>
+
+    <article class="card question-card">
+      <h2 class="q-text" id="qText">Question</h2>
+      <ul class="options" id="optionsList"></ul>
+      <div class="solution" id="solutionBox" hidden>
+        <p class="solution-head" id="solutionVerdict"></p>
+        <ol class="solution-steps" id="solutionSteps"></ol>
+      </div>
+      <div class="quiz-actions">
+        <button class="btn btn-ghost" id="quitBtn">End session</button>
+        <button class="btn btn-primary" id="nextBtn">Check answer</button>
+      </div>
+    </article>
+    <p class="kbd-hint">Tip: press 1–4 to pick an answer, Enter to check, Enter again to move on.</p>
+  </section>
+
+  <section class="results" id="resultsSection" hidden>
+    <div class="card results-card">
+      <div class="score-ring" id="scoreRing">
+        <span id="scorePercent">0%</span>
+      </div>
+      <div class="results-copy">
+        <h2 id="resultsTitle">Session finished</h2>
+        <p id="resultsLine"></p>
+        <div class="results-actions">
+          <button class="btn btn-primary" id="againBtn">New session</button>
+          <button class="btn btn-ghost" id="wrongOnlyBtn">Show only the ones I missed</button>
+        </div>
+      </div>
+    </div>
+    <div class="breakdown" id="breakdown"></div>
+    <h2 class="review-head">Review</h2>
+    <div class="review" id="reviewList"></div>
+  </section>
+
+  <section class="topics" id="topics">
+    <h2>What the bank covers</h2>
+    <p class="section-lede">Every topic below has questions at two difficulty levels, each with a written solution.</p>
+    <div class="topic-grid" id="topicGrid"></div>
+  </section>
+
+  <section class="about">
+    <h2>About this project</h2>
+    <p>
+      Thanawiya Lab is a study tool, not a replacement for a teacher: it gives you the
+      kind of question the exam asks and the reasoning behind the answer, so you can see
+      where your method broke rather than only that it did.
+    </p>
+    <p>
+      No accounts, no tracking, nothing to sign up for. Your best score is stored in your
+      own browser only.
+    </p>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <p>Built by <strong>Amer Karim</strong> · HTML, CSS &amp; JavaScript</p>
+    <p class="footer-note">Thanawiya Lab · physics and chemistry practice for the Egyptian secondary certificate</p>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
